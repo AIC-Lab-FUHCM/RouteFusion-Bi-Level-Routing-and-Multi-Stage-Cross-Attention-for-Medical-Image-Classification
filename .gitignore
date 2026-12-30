@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+/data/
+/checkpoints/
+/gradcam_results/
+*.pth
+*.pt
+*.npz
+desktop.ini
