@@ -4,16 +4,22 @@ RouteFusion adds bi-level routing attention and multi-stage cross-attention to t
 
 ## Paper checkpoints
 
-[Download the paper checkpoints from Google Drive](https://drive.google.com/drive/folders/1i7HvqT0RJAgipnz4Kl4u_Pwptb0IX-ef). If Drive prompts you for access, request viewer access to this folder.
+[Download checkpoints and training logs from Google Drive](https://drive.google.com/drive/folders/1i7HvqT0RJAgipnz4Kl4u_Pwptb0IX-ef). Anyone with the link can view and download the files.
 
-The folder contains 18 checkpoints (25.03 GB in total). Each checkpoint was selected by the highest validation AUC for one model, dataset and seed. The paper reports test results from these checkpoints.
+The release covers 18 training runs (3 datasets × 2 models × 3 seeds). It contains 36 checkpoints and 18 JSON logs, about 50.07 GB in total. To inspect the reported scores, download just the JSON logs.
 
 | Model | Folder | Seeds |
 | --- | --- | --- |
 | MedViTV2-Large (our reimplementation) | `original` | 43, 44, 45 |
 | RouteFusion (BRA + multi-stage cross-attention) | `bra_cross` | 43, 44, 45 |
 
-Both models are available for `retinamnist`, `dermamnist` and `breastmnist` at 224 × 224 resolution. Keep the dataset, model and seed folders when downloading, since every file is named `MedViT_large_best.pth`.
+Both models are available for `retinamnist`, `dermamnist` and `breastmnist` at 224 × 224 resolution. Keep the folder structure `<dataset>/<model folder>/seed_<seed>/`. Each run contains three files.
+
+| File | Contents |
+| --- | --- |
+| `MedViT_large_best.pth` | Checkpoint with the highest validation AUC. This is the model used for the reported test scores and Grad-CAM. |
+| `MedViT_large_last.pth` | Training state at epoch 100, including the optimizer, scheduler and random number generator states. Keep the matching best checkpoint alongside it when resuming. |
+| `MedViT_large_log.json` | Run settings, per-epoch training and validation metrics, best epoch, test AUC and test accuracy. |
 
 For the [Grad-CAM example](#grad-cam), download only the two RetinaMNIST checkpoints for seed 43 and place them under the repository root as shown below.
 
